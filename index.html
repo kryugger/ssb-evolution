@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muraena — Shared Innovation Ecosystem</title>
+
+    <style>
+        /* ============================================================
+               BASE RESET & ROOT VARIABLES
+            ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-body: #f4f1ec;
+            --bg-card: #f8f6f2;
+            --bg-code: #1a2632;
+            --text-dark: #1a2632;
+            --text-mid: #2d3f4f;
+            --text-light: #6a7a8a;
+            --border-light: #e0d8ce;
+            --border-medium: #d0c8bc;
+            --accent-blue: #2a4a6a;
+            --accent-green: #2a5a3a;
+            --accent-gold: #6a5a3a;
+            --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.06);
+            --radius-large: 32px;
+            --radius-medium: 16px;
+            --radius-small: 12px;
+            --font-serif: 'Georgia', 'Times New Roman', serif;
+            --font-sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-body);
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+               LAYOUT
+            ============================================================ */
+        .site-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        .page {
+            background: #ffffff;
+            border-radius: var(--radius-large);
+            border: 2px solid var(--border-medium);
+            padding: 50px 60px 60px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ============================================================
+               DECORATIVE BORDER — SSB CHAINS
+            ============================================================ */
+        .border-art {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.05;
+            font-size: 16px;
+            letter-spacing: 18px;
+            color: var(--text-mid);
+            font-family: var(--font-mono);
+            user-select: none;
+        }
+
+        .border-art.top {
+            top: 14px;
+            left: 40px;
+            right: 40px;
+            text-align: center;
+        }
+
+        .border-art.bottom {
+            bottom: 14px;
+            left: 40px;
+            right: 40px;
+            text-align: center;
+        }
+
+        .border-art.left {
+            top: 80px;
+            bottom: 80px;
+            left: 14px;
+            writing-mode: vertical-rl;
+            font-size: 13px;
+            letter-spacing: 14px;
+        }
+
+        .border-art.right {
+            top: 80px;
+            bottom: 80px;
+            right: 14px;
+            writing-mode: vertical-rl;
+            font-size: 13px;
+            letter-spacing: 14px;
+        }
+
+        /* ============================================================
+               HEADER
+            ============================================================ */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-brand .logo {
+            font-size: 30px;
+            font-weight: 600;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .header-brand .logo small {
+            font-weight: 400;
+            font-size: 16px;
+            color: var(--text-light);
+            margin-left: 8px;
+        }
+
+        .header-meta {
+            font-size: 14px;
+            color: var(--text-light);
+            text-align: right;
+        }
+
+        .header-meta a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        .header-meta a:hover {
+            text-decoration: underline;
+        }
+
+        /* ============================================================
+               NAVIGATION
+            ============================================================ */
+        .nav {
+            background: var(--bg-card);
+            border-radius: var(--radius-medium);
+            padding: 12px 20px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+        }
+
+        .nav a {
+            color: var(--text-mid);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--text-dark);
+            border-bottom-color: var(--accent-blue);
+        }
+
+        .nav a.active {
+            color: var(--text-dark);
+            border-bottom-color: var(--accent-blue);
+        }
+
+        /* ============================================================
+               TYPOGRAPHY & CONTENT
+            ============================================================ */
+        h1 {
+            font-size: 34px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-top: 40px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-top: 38px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-mid);
+            margin-top: 28px;
+            margin-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-mid);
+            margin-top: 18px;
+            margin-bottom: 4px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-mid);
+            margin-bottom: 14px;
+        }
+
+        a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .text-muted {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ============================================================
+               HIGHLIGHT BOX
+            ============================================================ */
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent-blue);
+            padding: 16px 22px;
+            border-radius: 0 var(--radius-small) var(--radius-small) 0;
+            margin: 16px 0 20px 0;
+        }
+
+        .highlight-box.green {
+            border-left-color: var(--accent-green);
+        }
+
+        .highlight-box.gold {
+            border-left-color: var(--accent-gold);
+        }
+
+        .highlight-box strong {
+            color: var(--text-dark);
+        }
+
+        /* ============================================================
+               TABLES
+            ============================================================ */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 16px 0 22px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+            border-radius: var(--radius-small);
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        th {
+            background: #ede8e0;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 13px 16px;
+            text-align: left;
+            border-bottom: 2px solid var(--border-medium);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-light);
+            background: #fcfaf8;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ddd6cc;
+            border-radius: 30px;
+            padding: 2px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-right: 4px;
+        }
+
+        .badge.green {
+            background: #d4e4d4;
+            color: var(--accent-green);
+        }
+
+        .badge.blue {
+            background: #d4dce8;
+            color: var(--accent-blue);
+        }
+
+        .badge.gold {
+            background: #e8ddd0;
+            color: var(--accent-gold);
+        }
+
+        /* ============================================================
+               CODE BLOCKS
+            ============================================================ */
+        .code-block {
+            background: var(--bg-code);
+            color: #e8e2da;
+            border-radius: var(--radius-small);
+            padding: 20px 24px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-x: auto;
+            margin: 14px 0 20px 0;
+            white-space: pre;
+            tab-size: 4;
+        }
+
+        .code-block .comment {
+            color: #7a8a9a;
+        }
+
+        .code-block .keyword {
+            color: #f0b87a;
+        }
+
+        .code-block .string {
+            color: #8fc9a8;
+        }
+
+        .code-block .variable {
+            color: #b8c9e8;
+        }
+
+        .code-block .function {
+            color: #8fc9e8;
+        }
+
+        .code-block .json-key {
+            color: #f0b87a;
+        }
+
+        .code-block .json-string {
+            color: #8fc9a8;
+        }
+
+        /* ============================================================
+               CHART BOXES
+            ============================================================ */
+        .chart-box {
+            background: var(--bg-card);
+            border-radius: var(--radius-small);
+            padding: 20px 24px;
+            margin: 14px 0 20px 0;
+            border: 1px solid var(--border-light);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            line-height: 1.9;
+            white-space: pre;
+            overflow-x: auto;
+            color: var(--text-dark);
+        }
+
+        /* ============================================================
+               GRID CARDS
+            ============================================================ */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 14px 0 20px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin: 14px 0 20px 0;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 14px 0 20px 0;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-medium);
+            padding: 18px 20px;
+            border: 1px solid var(--border-light);
+        }
+
+        .card strong {
+            display: block;
+            font-size: 17px;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .card .desc {
+            font-size: 14px;
+            color: var(--text-mid);
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+               SECTION DIVIDER
+            ============================================================ */
+        .section-divider {
+            border: none;
+            border-top: 2px solid var(--border-light);
+            margin: 48px 0 32px;
+        }
+
+        /* ============================================================
+               FOOTER
+            ============================================================ */
+        .footer {
+            border-top: 1px solid var(--border-light);
+            margin-top: 44px;
+            padding-top: 28px;
+            font-size: 14px;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .footer strong {
+            color: var(--text-dark);
+        }
+
+        .footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ============================================================
+               RESPONSIVE
+            ============================================================ */
+        @media (max-width: 900px) {
+            .page {
+                padding: 30px 24px;
+            }
+
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-meta {
+                text-align: left;
+            }
+
+            .border-art {
+                display: none;
+            }
+
+            .nav {
+                gap: 4px 12px;
+                padding: 10px 14px;
+            }
+
+            .nav a {
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .chart-box {
+                font-size: 11px;
+                padding: 14px;
+            }
+
+            .code-block {
+                font-size: 12px;
+                padding: 14px 16px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .page {
+                padding: 20px 14px;
+                border-radius: var(--radius-medium);
+            }
+
+            .header-brand .logo {
+                font-size: 22px;
+            }
+
+            .header-brand .logo small {
+                font-size: 13px;
+                display: block;
+                margin-left: 0;
+            }
+
+            .nav a {
+                font-size: 13px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th,
+            td {
+                padding: 8px 10px;
+            }
+
+            .card {
+                padding: 14px 16px;
+            }
+        }
+
+        /* ============================================================
+               PRINT
+            ============================================================ */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .site-wrapper {
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .page {
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                padding: 40px 50px;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .border-art {
+                opacity: 0.04 !important;
+            }
+
+            .code-block {
+                background: #1a2632 !important;
+                color: #e8e2da !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .chart-box {
+                background: #f6f3ee !important;
+                border: 1px solid #ccc !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .card {
+                background: #f6f3ee !important;
+                border: 1px solid #ccc !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .highlight-box {
+                background: #f6f3ee !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            th {
+                background: #ede8e0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            td {
+                background: #fcfaf8 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .badge {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .badge.green {
+                background: #d4e4d4 !important;
+            }
+
+            .badge.blue {
+                background: #d4dce8 !important;
+            }
+
+            .badge.gold {
+                background: #e8ddd0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="site-wrapper">
+
+        <div class="page">
+
+            <!-- DECORATIVE BORDER ART -->
+            <div class="border-art top">● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●</div>
+            <div class="border-art bottom">● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●</div>
+            <div class="border-art left">⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻</div>
+            <div class="border-art right">⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻ ⸻</div>
+
+            <!-- HEADER -->
+            <div class="header">
+                <div class="header-brand">
+                    <span class="logo">◈ Muraena <small>Shared Innovation Ecosystem</small></span>
+                </div>
+                <div class="header-meta">
+                    <strong>Author:</strong> Sergey Kryukov<br />
+                    <a href="mailto:kriukovsergey@gmail.com">kriukovsergey@gmail.com</a>
+                </div>
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="nav">
+                <a href="#home" class="active">Home</a>
+                <a href="#concept">Concept</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#governance">Governance</a>
+                <a href="#contributing">Contributing</a>
+                <a href="#license">License</a>
+                <a href="#early-adopters">Early Adopters</a>
+                <a href="#roadmap">Roadmap</a>
+            </nav>
+
+            <!-- ============================================================
+            HOME
+            ============================================================ -->
+            <section id="home">
+
+                <h1>Muraena — The Next Branch of SSB Evolution</h1>
+
+                <div class="highlight-box">
+                    <strong>One Sentence:</strong> Muraena is not SSB. It is a <strong>new branch</strong> —
+                    like when primates split from the common ancestor millions of years ago.
+                    Same roots, different destiny.
+                    <br /><br />
+                    <strong>SSB gave us the mathematics.</strong><br />
+                    <strong>Muraena gives us the civilization built on it.</strong>
+                </div>
+
+                <h2>What Is Muraena?</h2>
+
+                <p>
+                    Muraena is a <strong>shared innovation ecosystem</strong> — a framework for:
+                </p>
+
+                <ul style="margin-left:20px; line-height:2.2; color:var(--text-mid);">
+                    <li>Building on SSB mathematics</li>
+                    <li>Creating B2B and defense applications</li>
+                    <li>Sharing commercial success fairly (5% above $100k/month)</li>
+                    <li>Growing a sustainable community of contributors</li>
+                </ul>
+
+                <h3>Our Principles</h3>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <strong>Knowledge is Free</strong>
+                        <div class="desc">For community, research, defense — anyone can use</div>
+                    </div>
+                    <div class="card">
+                        <strong>Creation is Valued</strong>
+                        <div class="desc">Commercial use shares fairly (5% above threshold)</div>
+                    </div>
+                    <div class="card">
+                        <strong>Community is Central</strong>
+                        <div class="desc">Contributors are the foundation of the ecosystem</div>
+                    </div>
+                </div>
+
+                <h2>The 5% Fair Share Model</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Tier</th><th>Condition</th><th>Contribution</th></tr>
+                        <tr><td><span class="badge">Community</span></td><td>Non-commercial use</td><td><strong>Free</strong></td></tr>
+                        <tr><td><span class="badge green">Small Business</span></td><td>&lt; $100k/month revenue</td><td><strong>Free</strong></td></tr>
+                        <tr><td><span class="badge blue">Growing Business</span></td><td>$100k–$1M/month</td><td><strong>5% of net revenue</strong></td></tr>
+                        <tr><td><span class="badge gold">Enterprise</span></td><td>&gt; $1M/month</td><td><strong>5% + annual audit</strong></td></tr>
+                    </table>
+                </div>
+
+                <h3>Distribution of the 5%</h3>
+
+                <div class="chart-box">
+┌─────────────────────────────────────────────────────────────┐
+│               HOW THE 5% IS DISTRIBUTED                     │
+│                                                             │
+│  5% from Commercial Users                                  │
+│  │                                                         │
+│  ├── 2% → Author (Sergey)                                 │
+│  │         Personal income, project sustainability       │
+│  │                                                         │
+│  ├── 1.5% → Ecosystem Grants                              │
+│  │         To contributors, developers, community        │
+│  │                                                         │
+│  └── 1.5% → Reserve Fund                                  │
+│            Legal defense, emergency, future growth       │
+└─────────────────────────────────────────────────────────────┘
+                </div>
+
+                <hr class="section-divider" />
+
+            </section>
+
+            <!-- ============================================================
+            CONCEPT
+            ============================================================ -->
+            <section id="concept">
+
+                <h1>Concept — The SSB Evolution</h1>
+
+                <div class="highlight-box green">
+                    <strong>Core Thesis:</strong> SSB is not just another protocol. It is a <strong>mathematical system</strong>
+                    with four unique properties that no other technology provides together.
+                    These properties make SSB uniquely suited for business, defense, and decentralized trust.
+                </div>
+
+                <h2>The Four Mathematical Pillars of SSB</h2>
+
+                <div class="grid-4">
+                    <div class="card">
+                        <strong>1. Sigchain</strong>
+                        <div class="desc">Append-only log with SHA-256 hash linking.<br />
+                        <span class="text-muted">"This document existed at this time."</span></div>
+                    </div>
+                    <div class="card">
+                        <strong>2. DID</strong>
+                        <div class="desc">Identity = cryptographic key.<br />
+                        <span class="text-muted">"I am who I say I am — mathematically."</span></div>
+                    </div>
+                    <div class="card">
+                        <strong>3. Verifiable Credentials</strong>
+                        <div class="desc">Portable reputation, signed JSON.<br />
+                        <span class="text-muted">"My reputation moves with me."</span></div>
+                    </div>
+                    <div class="card">
+                        <strong>4. Vector Clocks</strong>
+                        <div class="desc">Offline sync via hash comparison.<br />
+                        <span class="text-muted">"Works without internet."</span></div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+<span class="comment">// Sigchain mathematics — pure PHP</span>
+Hash<sub>n</sub> = SHA256(ID || Timestamp || Payload || Hash<sub>n-1</sub>)
+                </div>
+
+                <h2>Why SSB Failed as a Social Network</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>SSB "Weakness"</th><th>Why It's a Strength for Business</th></tr>
+                        <tr><td><strong>Slow growth</strong></td><td>Business networks don't need virality</td></tr>
+                        <tr><td><strong>No algorithms</strong></td><td>Transparency matters more than engagement</td></tr>
+                        <tr><td><strong>No ads</strong></td><td>Trust matters more than attention</td></tr>
+                        <tr><td><strong>Offline</strong></td><td>Factories, ships, military need resilience</td></tr>
+                        <tr><td><strong>Complex setup</strong></td><td>Enterprise has IT departments</td></tr>
+                    </table>
+                </div>
+
+                <div class="highlight-box gold">
+                    <strong>Key Insight:</strong> What killed SSB as a social network makes it <strong>perfect for business</strong>.
+                    The weaknesses are actually strengths in the right context.
+                </div>
+
+                <h2>Smart-Pooling — Collective Demand as Market Engine</h2>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <strong style="color:#6a3a2a;">Before Smart-Pooling</strong>
+                        <div class="desc">
+                            • Factories produce first, then hope for demand<br />
+                            • Buyers search for existing products only<br />
+                            • Market gaps never filled
+                        </div>
+                    </div>
+                    <div class="card">
+                        <strong style="color:#2a5a3a;">After Smart-Pooling</strong>
+                        <div class="desc">
+                            • Demand is proven before production<br />
+                            • Products that don't exist can be created<br />
+                            • Market gaps become opportunities
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Economic Impact</h3>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Stakeholder</th><th>Benefit</th></tr>
+                        <tr><td><strong>Buyers</strong></td><td>Volume discounts, guaranteed supply, no inventory risk</td></tr>
+                        <tr><td><strong>Factories</strong></td><td>Guaranteed demand, no marketing cost</td></tr>
+                        <tr><td><strong>Platform</strong></td><td>Commission (3-5%) as pool organizer</td></tr>
+                        <tr><td><strong>SSB</strong></td><td>Mathematically provable demand signals</td></tr>
+                    </table>
+                </div>
+
+                <h2>Defense — SSB as Resilient Communication</h2>
+
+                <div class="highlight-box">
+                    <strong>Key Insight:</strong> Starlink has critical vulnerabilities — foreign dependency, jamming, single point of failure.
+                    SSB provides a <strong>resilient backup channel</strong> that cannot be jammed.
+                    <br /><br />
+                    <strong>No signal to jam — data physically travels.</strong>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Problem</th><th>How SSB Solves</th><th>What SSB Cannot Solve</th></tr>
+                        <tr><td><strong>Foreign dependency</strong></td><td>Open-source, can be forked</td><td>—</td></tr>
+                        <tr><td><strong>Jamming</strong></td><td>Data isn't transmitted over air</td><td>No real-time connection</td></tr>
+                        <tr><td><strong>Single point of failure</strong></td><td>No central server</td><td>—</td></tr>
+                        <tr><td><strong>Real-time video</strong></td><td>—</td><td>SSB is asynchronous</td></tr>
+                        <tr><td><strong>Drone control</strong></td><td>—</td><td>SSB has seconds/minutes latency</td></tr>
+                    </table>
+                </div>
+
+                <h3>Hybrid Architecture: Starlink + SSB</h3>
+
+                <div class="chart-box">
+┌─────────────────────────────────────────────────────────────┐
+│                    REAL-TIME LAYER (Starlink)               │
+│  - Drone control (millisecond latency)                     │
+│  - Voice communication (real-time)                         │
+│  - Video feeds (high bandwidth)                            │
+└─────────────────────────────────────────────────────────────┘
+                              ▲
+                              │ Backup channel
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    RESILIENT LAYER (SSB)                    │
+│  - Orders and commands (cryptographically signed)          │
+│  - Intelligence reports (asynchronous)                     │
+│  - Situation updates (text, coordinates)                   │
+│  - Documents and maps (files)                              │
+│  - Verification of all messages (cannot be forged)         │
+└─────────────────────────────────────────────────────────────┘
+                </div>
+
+                <hr class="section-divider" />
+
+            </section>
+
+            <!-- ============================================================
+            ARCHITECTURE
+            ============================================================ -->
+            <section id="architecture">
+
+                <h1>Architecture — SSB Mathematics in Business &amp; Defense Systems</h1>
+
+                <div class="highlight-box blue">
+                    <strong>Core Thesis:</strong> SSB alone is private, fast, and free but lacks global verification.
+                    Blockchain alone is public and legally binding but slow and expensive.
+                    <strong>Hybrid = best of both.</strong>
+                </div>
+
+                <h2>The Two-Layer Model</h2>
+
+                <div class="chart-box">
+┌─────────────────────────────────────────────────────────────────┐
+│                    PUBLIC LAYER (Blockchain)                    │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │  Proof of Innovation    │  spec_hash, timestamp        │   │
+│  │  Proof of Demand        │  aggregated intent          │   │
+│  │  IP-NFT                 │  intellectual property      │   │
+│  │  Smart Contracts        │  automatic execution        │   │
+│  └─────────────────────────────────────────────────────────┘   │
+│                                                                 │
+│  ▲ Only hashes, only facts, public verification               │
+│  │  Cryptographic hash link                                    │
+│  ▼ Full data, private, internal audit                         │
+│                                                                 │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │                    PRIVATE LAYER (SSB)                  │   │
+│  │  ┌─────────────────────────────────────────────────┐   │   │
+│  │  │  Append-Only Logs    │  full transaction data   │   │   │
+│  │  │  DID                 │  anonymous identities   │   │   │
+│  │  │  Verifiable Creds    │  portable reputation    │   │   │
+│  │  │  Vector Clocks       │  offline sync           │   │   │
+│  │  └─────────────────────────────────────────────────┘   │   │
+│  └─────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────┘
+                </div>
+
+                <h2>The Six Architectural Patterns</h2>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <strong>1. Proof of Innovation</strong>
+                        <div class="desc">Dual recording in SSB + blockchain to prove you were first.</div>
+                    </div>
+                    <div class="card">
+                        <strong>2. Smart-Pooling</strong>
+                        <div class="desc">Aggregate demand → prove intent → trigger production.</div>
+                    </div>
+                    <div class="card">
+                        <strong>3. Anonymous RFQ</strong>
+                        <div class="desc">DID-based anonymity with crypto-reputation.</div>
+                    </div>
+                    <div class="card">
+                        <strong>4. Phantom SEO</strong>
+                        <div class="desc">Generate pages for products that don't exist yet.</div>
+                    </div>
+                    <div class="card">
+                        <strong>5. Trust Graph</strong>
+                        <div class="desc">Network reputation — fraud mathematically detectable.</div>
+                    </div>
+                    <div class="card">
+                        <strong>6. Offline Replication</strong>
+                        <div class="desc">Vector clock synchronization — works without internet.</div>
+                    </div>
+                </div>
+
+                <h3>What Goes Where</h3>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <strong style="color:#2a4a6a;">SSB (Private)</strong>
+                        <div class="desc">
+                            • Full transaction data<br />
+                            • Commercial secrets<br />
+                            • Internal communications
+                        </div>
+                    </div>
+                    <div class="card">
+                        <strong style="color:#6a3a2a;">Blockchain (Public)</strong>
+                        <div class="desc">
+                            • Proof of Innovation (spec hashes)<br />
+                            • Proof of Demand (aggregated intent)<br />
+                            • IP-NFT (intellectual property)
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="section-divider" />
+
+            </section>
+
+            <!-- ============================================================
+            GOVERNANCE
+            ============================================================ -->
+            <section id="governance">
+
+                <h1>Governance — The Muraena Shared Innovation Council</h1>
+
+                <div class="highlight-box gold">
+                    <strong>The Council is the heart of this new civilization.</strong><br />
+                    It decides who gets grants, how the 5% share is distributed, and who represents the community.
+                </div>
+
+                <h2>The Four Seats (8 People Total)</h2>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <strong>⚙ Founder Seat</strong>
+                        <div class="desc">
+                            <span class="badge gold">1 person</span> <span class="badge">Lifetime</span><br />
+                            <strong>Who:</strong> Sergey Kryukov<br />
+                            <strong>Powers:</strong> Veto + 1 Vote
+                        </div>
+                    </div>
+                    <div class="card">
+                        <strong>⊞ Technical Seat</strong>
+                        <div class="desc">
+                            <span class="badge blue">2 people</span> <span class="badge">2 years</span><br />
+                            <strong>Who:</strong> Core Developers<br />
+                            <strong>How:</strong> Nominated by Council
+                        </div>
+                    </div>
+                    <div class="card">
+                        <strong>◈ Community Seat</strong>
+                        <div class="desc">
+                            <span class="badge green">3 people</span> <span class="badge">2 years</span><br />
+                            <strong>Who:</strong> Elected Representatives<br />
+                            <strong>How:</strong> Elected by Contributors
+                        </div>
+                    </div>
+                    <div class="card">
+                        <strong>◈ Commercial Seat</strong>
+                        <div class="desc">
+                            <span class="badge gold">2 people</span> <span class="badge">1 year</span><br />
+                            <strong>Who:</strong> Fair Share Payers<br />
+                            <strong>How:</strong> Council Approval
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Summary Table</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Role</th><th>How to Get</th><th>Term</th><th>Vote</th><th>Veto</th></tr>
+                        <tr><td><strong>Founder</strong></td><td>Creation</td><td>Lifetime</td><td>1</td><td>Yes</td></tr>
+                        <tr><td><strong>Technical</strong></td><td>Nomination</td><td>2 years</td><td>1</td><td>No</td></tr>
+                        <tr><td><strong>Community</strong></td><td>Election</td><td>2 years</td><td>1</td><td>No</td></tr>
+                        <tr><td><strong>Commercial</strong></td><td>Application</td><td>1 year</td><td>1</td><td>No</td></tr>
+                    </table>
+                </div>
+
+                <hr class="section-divider" />
+
+            </section>
+
+            <!-- ============================================================
+            CONTRIBUTING
+            ============================================================ -->
+            <section id="contributing">
+
+                <h1>Contributing — How to Join</h1>
+
+                <div class="highlight-box green">
+                    <strong>You are welcome here.</strong><br />
+                    You can contribute in your own way. You will be valued.
+                </div>
+
+                <h2>What You Can Contribute</h2>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <strong>Code</strong>
+                        <div class="desc">Build something that uses SSB mathematics.</div>
+                    </div>
+                    <div class="card">
+                        <strong>Concepts</strong>
+                        <div class="desc">Share ideas. Improve the manifestos.</div>
+                    </div>
+                    <div class="card">
+                        <strong>Documentation</strong>
+                        <div class="desc">Translate, simplify, explain.</div>
+                    </div>
+                    <div class="card">
+                        <strong>Community</strong>
+                        <div class="desc">Bring people together. Spread the word.</div>
+                    </div>
+                    <div class="card">
+                        <strong>Support</strong>
+                        <div class="desc">Answer questions. Guide newcomers.</div>
+                    </div>
+                    <div class="card">
+                        <strong>Defense</strong>
+                        <div class="desc">Resilience applications, off-grid systems.</div>
+                    </div>
+                </div>
+
+                <h2>Merit System</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Action</th><th>Points</th></tr>
+                        <tr><td>Idea (accepted)</td><td>5</td></tr>
+                        <tr><td>Documentation</td><td>10</td></tr>
+                        <tr><td>Translation</td><td>10</td></tr>
+                        <tr><td>Code (small)</td><td>25</td></tr>
+                        <tr><td>Code (large)</td><td>100</td></tr>
+                        <tr><td>Recruit member</td><td>10</td></tr>
+                        <tr><td>Organize meetup</td><td>25</td></tr>
+                    </table>
+                </div>
+
+                <p>
+                    <strong>50</strong> — Active Member &nbsp;·&nbsp;
+                    <strong>100</strong> — Voting Rights &nbsp;·&nbsp;
+                    <strong>250</strong> — Grant Priority &nbsp;·&nbsp;
+                    <strong>500</strong> — Core Contributor &nbsp;·&nbsp;
+                    <strong>1000</strong> — Leadership Track
+                </p>
+
+                <hr class="section-divider" />
+
+            </section>
+
+            <!-- ============================================================
+            EARLY ADOPTERS
+            ============================================================ -->
+            <section id="early-adopters">
+
+                <h1>Early Adopters — The First 100</h1>
+
+                <div class="highlight-box gold">
+                    <strong>Those who believe first deserve to be remembered first.</strong>
+                </div>
+
+                <h2>What You Get</h2>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <strong>Foundation Status</strong>
+                        <div class="desc">Permanent recognition as a builder of this ecosystem.</div>
+                    </div>
+                    <div class="card">
+                        <strong>Lifetime Recognition</strong>
+                        <div class="desc">Your name permanently listed in the repository.</div>
+                    </div>
+                    <div class="card">
+                        <strong>Perpetual Voting Rights</strong>
+                        <div class="desc">Vote in Community Seat elections forever.</div>
+                    </div>
+                    <div class="card">
+                        <strong>Commercial Discount</strong>
+                        <div class="desc">10% discount on any commercial license.</div>
+                    </div>
+                </div>
+
+                <h2>How to Join</h2>
+
+                <ol style="margin-left:20px; line-height:2.4; color:var(--text-mid);">
+                    <li><strong>Make any contribution</strong> — even an idea, a question, or a translation</li>
+                    <li><strong>Register</strong> — email <a href="mailto:kriukovsergey@gmail.com">kriukovsergey@gmail.com</a> with your name and contribution</li>
+                    <li><strong>Receive status</strong> — Foundation Member with your number (#1 to #100)</li>
+                </ol>
+
+                <div class="highlight-box">
+                    <strong>Important Legal Note:</strong> This program is offered <strong>without guarantee of future value</strong>.
+                    Muraena may succeed or fail. Your status is honorary, not ownership.
+                </div>
+
+                <hr class="section-divider" />
+
+            </section>
+
+            <!-- ============================================================
+            ROADMAP
+            ============================================================ -->
+            <section id="roadmap">
+
+                <h1>Roadmap — The Path Forward</h1>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <strong style="color:#2a4a6a;">2026: Foundation</strong>
+                        <div class="desc">
+                            • Repository launch<br />
+                            • First 100 Early Adopters<br />
+                            • Council formation
+                        </div>
+                    </div>
+                    <div class="card">
+                        <strong style="color:#2a5a3a;">2027: Growth</strong>
+                        <div class="desc">
+                            • 1,000+ community members<br />
+                            • First Fair Share payment<br />
+                            • Regional ambassadors
+                        </div>
+                    </div>
+                    <div class="card">
+                        <strong style="color:#6a3a2a;">2028: Scale</strong>
+                        <div class="desc">
+                            • 10,000+ community members<br />
+                            • $1M annual revenue<br />
+                            • Full independence
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Metric</th><th>2026</th><th>2027</th><th>2028</th></tr>
+                        <tr><td><strong>Community Members</strong></td><td>500</td><td>10,000</td><td>100,000</td></tr>
+                        <tr><td><strong>Early Adopters</strong></td><td>100</td><td>1,000</td><td>5,000</td></tr>
+                        <tr><td><strong>Annual Revenue</strong></td><td>$0</td><td>$100k</td><td>$1M</td></tr>
+                    </table>
+                </div>
+
+                <hr class="section-divider" />
+
+            </section>
+
+            <!-- ============================================================
+            LICENSE
+            ============================================================ -->
+            <section id="license">
+
+                <h1>License — Muraena Fair Share License</h1>
+
+                <div class="highlight-box">
+                    <strong>One Line Summary:</strong><br />
+                    <span style="font-size:20px;">Free for non-commercial use. 5% share for commercial use above $100,000/month.</span>
+                </div>
+
+                <h2>Quick Rules</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Your Use</th><th>What You Pay</th></tr>
+                        <tr><td>Research, education, non-profit</td><td><strong>Free</strong></td></tr>
+                        <tr><td>Personal projects</td><td><strong>Free</strong></td></tr>
+                        <tr><td>Defense and humanitarian</td><td><strong>Free</strong></td></tr>
+                        <tr><td>Commercial (&lt; $100k/month)</td><td><strong>Free</strong></td></tr>
+                        <tr><td>Commercial (&gt; $100k/month)</td><td><strong>5% of net revenue</strong></td></tr>
+                    </table>
+                </div>
+
+                <h2>Why This License?</h2>
+
+                <ul style="margin-left:20px; line-height:2.2; color:var(--text-mid);">
+                    <li><strong>Knowledge is free</strong> — for community, research, defense</li>
+                    <li><strong>Creation is valued</strong> — commercial use shares fairly</li>
+                    <li><strong>Sustainability is possible</strong> — fair sharing ensures continued creation</li>
+                </ul>
+
+                <p>
+                    <strong>Full legal terms:</strong>
+                    <a href="legal/LICENSE_FULL.md">legal/LICENSE_FULL.md</a>
+                </p>
+
+                <hr class="section-divider" />
+
+            </section>
+
+            <!-- ============================================================
+            FOOTER
+            ============================================================ -->
+            <div class="footer">
+                <strong>Muraena — Shared Innovation Ecosystem</strong><br />
+                Author: Sergey Kryukov &nbsp;·&nbsp;
+                <a href="mailto:kriukovsergey@gmail.com">kriukovsergey@gmail.com</a><br />
+                <span style="font-size:13px; color:#9aabbb;">
+                    This work is licensed under the Muraena Fair Share License.
+                    Concepts are free for non-commercial use.
+                </span>
+            </div>
+
+        </div>
+        <!-- /page -->
+
+    </div>
+    <!-- /site-wrapper -->
+
+</body>
+</html>
